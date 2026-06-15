@@ -1,0 +1,641 @@
+/* --- Design System & CSS Variables --- */
+:root {
+  --bg-color: #ffffff;
+  --grid-color: rgba(0, 0, 0, 0.04);
+  
+  /* Default Marker Color: Black Charcoal */
+  --marker-color: #1a1a1a;
+  --marker-color-rgb: 26, 26, 26;
+  
+  /* UI Colors (Clean, Slate Gray and Minimal) */
+  --ui-bg: #f9f9fb;
+  --ui-sidebar: #f5f5f7;
+  --ui-border: #e2e2e7;
+  --ui-text: #1d1d1f;
+  --ui-text-muted: #86868b;
+  --ui-active-bg: #ffffff;
+  
+  /* Transition speed */
+  --transition-speed: 0.25s;
+}
+
+/* Marker color overrides applied to body */
+body.marker-black {
+  --marker-color: #1a1a1a;
+  --marker-color-rgb: 26, 26, 26;
+}
+
+body.marker-blue {
+  --marker-color: #0f52ba; /* Whiteboard Marker Blue */
+  --marker-color-rgb: 15, 82, 186;
+}
+
+body.marker-red {
+  --marker-color: #d93838; /* Whiteboard Marker Red */
+  --marker-color-rgb: 217, 56, 56;
+}
+
+body.marker-green {
+  --marker-color: #1e824c; /* Whiteboard Marker Green */
+  --marker-color-rgb: 30, 130, 76;
+}
+
+/* --- Base Layout --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--ui-text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+  width: 300px;
+  background-color: var(--ui-sidebar);
+  border-right: 1px solid var(--ui-border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  flex-shrink: 0;
+  transition: width var(--transition-speed) ease, padding var(--transition-speed) ease;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  border-right: none;
+}
+
+.sidebar-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.logo h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--ui-text-muted);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.sidebar-toggle-btn {
+  background: none;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--ui-text);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: var(--ui-border);
+  border-color: var(--ui-text-muted);
+}
+
+.sidebar-toggle-btn.hidden {
+  display: none !important;
+}
+
+/* Chapter List */
+.chapters-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+}
+
+.nav-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+#chapters-list {
+  list-style: none;
+}
+
+.chapter-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ui-text);
+  margin-bottom: 4px;
+  transition: background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chapter-item:hover {
+  background-color: var(--ui-border);
+}
+
+.chapter-item.active {
+  background-color: var(--ui-active-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  font-weight: 600;
+  color: var(--ui-text);
+  border-left: 3px solid var(--marker-color);
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--ui-border);
+  font-size: 12px;
+  color: var(--ui-text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* --- Main Whiteboard Area --- */
+.whiteboard-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-color);
+}
+
+.whiteboard-header {
+  height: 76px;
+  border-bottom: 1px solid var(--ui-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px;
+  flex-shrink: 0;
+  background-color: var(--bg-color);
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.board-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ui-text);
+}
+
+.active-chapter-indicator {
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  color: var(--marker-color);
+  margin-top: 2px;
+  transition: color var(--transition-speed);
+}
+
+/* Search Box in Header */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 320px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 32px 10px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: var(--bg-color);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search-input:focus {
+  border-color: var(--marker-color);
+  box-shadow: 0 0 0 3px rgba(var(--marker-color-rgb), 0.1);
+}
+
+.clear-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+  display: none;
+  line-height: 1;
+}
+
+.clear-btn.visible {
+  display: block;
+}
+
+.clear-btn:hover {
+  color: var(--ui-text);
+}
+
+/* --- Whiteboard Surface --- */
+.whiteboard-surface {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px;
+  position: relative;
+  /* Grid pattern background */
+  background-color: #ffffff;
+  background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Reactions Grid */
+.reactions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Subchapter section header */
+.whiteboard-section {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  border-bottom: 2px dashed rgba(var(--marker-color-rgb), 0.15);
+  padding-bottom: 12px;
+  transition: border-color var(--transition-speed);
+}
+
+.whiteboard-section-title {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--marker-color);
+  transition: color var(--transition-speed);
+}
+
+/* --- Reaction Card (Whiteboard Note Card) --- */
+.reaction-card {
+  background: #ffffff;
+  /* Clean border instead of wavy/random border */
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color var(--transition-speed);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Remove organic tilt for notes */
+.reaction-card:nth-child(even),
+.reaction-card:nth-child(odd) {
+  transform: none !important;
+}
+
+.reaction-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-color: var(--marker-color);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.1);
+  padding-bottom: 8px;
+}
+
+.reaction-meta {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.reaction-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ui-text);
+  transition: color var(--transition-speed);
+}
+
+.reaction-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  background-color: #f1f3f5;
+  color: var(--ui-text-muted);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* --- Equation Drawing Area --- */
+.reaction-equation-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  row-gap: 24px;
+  column-gap: 12px;
+  padding: 16px 8px;
+  overflow-x: auto;
+}
+
+/* Chemical Compounds */
+.compound-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.compound-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coefficient {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--marker-color);
+  margin-right: 6px;
+  transition: color var(--transition-speed);
+}
+
+/* Aliphatic chemical formulas */
+.formula-text {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--marker-color);
+  white-space: nowrap;
+  padding: 10px 14px;
+  transition: color var(--transition-speed);
+}
+
+.formula-text sub {
+  font-size: 16px;
+  bottom: -0.2em;
+}
+
+.formula-text sup {
+  font-size: 16px;
+  top: -0.3em;
+}
+
+/* SVGs for Aromatic compounds */
+.benzene-svg {
+  display: block;
+  transition: stroke var(--transition-speed);
+}
+
+/* Substituent text inside foreignObject */
+.substituent-text {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--marker-color);
+  line-height: 1.2;
+  transition: color var(--transition-speed);
+}
+
+.substituent-text sub {
+  font-size: 8px;
+  bottom: -0.1em;
+}
+
+.substituent-text sup {
+  font-size: 8px;
+  top: -0.2em;
+}
+
+/* Labels below compounds */
+.compound-label {
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  color: var(--ui-text-muted);
+  text-align: center;
+  margin-top: 4px;
+  max-width: 140px;
+  word-wrap: break-word;
+}
+
+/* Equation Plus sign */
+.equation-plus {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--marker-color);
+  padding: 0 8px;
+  user-select: none;
+  transition: color var(--transition-speed);
+}
+
+/* Reaction Reagent Arrow SVG */
+.arrow-svg {
+  display: block;
+  overflow: visible;
+  transition: stroke var(--transition-speed);
+}
+
+.arrow-text {
+  font-family: 'Architects Daughter', cursive;
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--marker-color);
+  text-anchor: middle;
+  transition: fill var(--transition-speed);
+}
+
+.arrow-text sub {
+  font-size: 8px;
+}
+
+.arrow-text sup {
+  font-size: 8px;
+}
+
+/* Correction Note Sticky Style */
+.correction-note {
+  background-color: #fff9db;
+  border-left: 4px solid #f59f00;
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 8px;
+  font-family: 'Outfit', sans-serif;
+  color: #8c5b00;
+}
+
+.correction-note strong {
+  color: #d9480f;
+}
+
+/* --- Search & Empty states --- */
+.hidden {
+  display: none !important;
+}
+
+.no-results-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+  color: var(--ui-text-muted);
+}
+
+.no-results-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  color: var(--ui-border);
+}
+
+.no-results-message h3 {
+  font-size: 20px;
+  color: var(--ui-text);
+  margin-bottom: 8px;
+}
+
+/* --- Zoom Modal Styling --- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  border: 3px solid var(--marker-color);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 900px;
+  padding: 40px;
+  position: relative;
+  z-index: 1001;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  /* Grid pattern in zoom */
+  background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transition: border-color var(--transition-speed);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 36px;
+  cursor: pointer;
+  color: var(--ui-text-muted);
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: var(--ui-text);
+}
+
+.modal-body-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modal-body-content .reaction-title {
+  font-size: 32px;
+}
+
+.modal-body-content .reaction-equation-container {
+  padding: 40px 0;
+  justify-content: center;
+  scale: 1.15;
+}
+
+.modal-body-content .reaction-meta {
+  font-size: 13px;
+}
+
+.modal-body-content .compound-label {
+  font-size: 18px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}

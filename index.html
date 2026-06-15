@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organic Chemistry Reactions Board</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="marker-black">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-container">
+          <div class="logo">
+            <h1>Organic Reactions</h1>
+          </div>
+          <button id="sidebar-collapse-btn" class="sidebar-toggle-btn" title="Collapse Sidebar">◂</button>
+        </div>
+        <p class="subtitle">Image Scans Database</p>
+      </div>
+
+      <nav class="chapters-nav">
+        <div class="nav-title">Chapters</div>
+        <ul id="chapters-list">
+          <!-- Chapters dynamically populated -->
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Total: <span id="stat-total-reactions">0</span></p>
+        <p>Aromatic: <span id="stat-aromatic-reactions">0</span></p>
+      </div>
+    </aside>
+
+    <!-- Main Whiteboard Workspace -->
+    <main class="whiteboard-area">
+      <!-- Whiteboard Header -->
+      <header class="whiteboard-header">
+        <div class="header-left">
+          <button id="sidebar-expand-btn" class="sidebar-toggle-btn hidden" title="Expand Sidebar">▸ Sidebar</button>
+          <div class="board-title-container">
+            <h2 class="board-title">Whiteboard Workspace</h2>
+            <div class="active-chapter-indicator" id="active-chapter-name">All Chapters</div>
+          </div>
+        </div>
+
+        <!-- Search Box (moved to top-right header) -->
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search reactions...">
+          <button id="clear-search-btn" class="clear-btn" title="Clear search">×</button>
+        </div>
+      </header>
+
+      <!-- Whiteboard Surface -->
+      <div class="whiteboard-surface" id="whiteboard-surface">
+        <div id="reactions-container" class="reactions-grid">
+          <!-- Reactions dynamically populated -->
+        </div>
+
+        <div id="no-results" class="no-results-message hidden">
+          <div class="no-results-icon"></div>
+          <h3>No reactions found</h3>
+          <p>Try searching for another reagent, formula, or compound name.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Zoom/Details Modal -->
+  <div id="zoom-modal" class="modal hidden">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-body-content" id="modal-body-content">
+        <!-- Zoomed reaction here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Data files and App logic -->
+  <script src="reactions_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
